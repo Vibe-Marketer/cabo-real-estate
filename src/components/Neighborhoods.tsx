@@ -63,9 +63,12 @@ export default function Neighborhoods() {
         {/* Neighborhood grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {neighborhoods.map((neighborhood) => (
-            <div
+            <a
               key={neighborhood.name}
-              className="group relative rounded-sm overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500"
+              href="https://enriquevazquez.oceansideloscabos.com/home-search/listings"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative rounded-sm overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500 block"
             >
               {/* Neighborhood photo */}
               <div className="relative aspect-[16/10] overflow-hidden">
@@ -84,14 +87,27 @@ export default function Neighborhoods() {
                 <h3 className="font-heading text-xl text-white mb-3 group-hover:text-gold transition-colors duration-300">
                   {neighborhood.name}
                 </h3>
-                <p className="font-body text-white/60 text-sm leading-relaxed">
+                <p className="font-body text-white/60 text-sm leading-relaxed mb-4">
                   {neighborhood.description}
                 </p>
+                <span className="inline-flex items-center gap-2 text-gold font-body text-sm font-medium tracking-wide uppercase group-hover:gap-3 transition-all duration-300">
+                  Browse Properties
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
               </div>
 
               {/* Gold accent bar */}
               <div className="h-0.5 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-            </div>
+            </a>
           ))}
         </div>
       </div>
