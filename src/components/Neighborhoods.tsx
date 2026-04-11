@@ -1,7 +1,9 @@
+import Image from "next/image";
+
 interface Neighborhood {
   name: string;
   description: string;
-  gradient: string;
+  image: string;
 }
 
 const neighborhoods: Neighborhood[] = [
@@ -9,37 +11,37 @@ const neighborhoods: Neighborhood[] = [
     name: "Pedregal de Cabo San Lucas",
     description:
       "Exclusive oceanfront estates and hillside villas with panoramic Pacific views.",
-    gradient: "from-ocean/50 via-navy-light/30 to-navy/50",
+    image: "/images/neighborhood-pedregal.jpg",
   },
   {
     name: "Quivira Los Cabos",
     description:
       "Resort-style living with Jack Nicklaus golf and private beach access.",
-    gradient: "from-gold/30 via-ocean/30 to-navy/40",
+    image: "/images/neighborhood-quivira.jpg",
   },
   {
     name: "Diamante",
     description:
       "Luxury condos, villas, and Tiger Woods-designed golf course with crystal lagoons.",
-    gradient: "from-navy/40 via-ocean/40 to-gold/20",
+    image: "/images/neighborhood-diamante.jpg",
   },
   {
     name: "Cabo Bello",
     description:
       "Gated ocean-view residences along the Tourist Corridor.",
-    gradient: "from-ocean/40 via-gold/20 to-navy/40",
+    image: "/images/neighborhood-cabo-bello.jpg",
   },
   {
     name: "San Jose del Cabo",
     description:
       "Historic downtown, art district, and emerging luxury developments.",
-    gradient: "from-gold/25 via-navy/35 to-ocean/30",
+    image: "/images/neighborhood-san-jose.jpg",
   },
   {
     name: "Tourist Corridor",
     description:
       "Oceanfront estates between Cabo San Lucas and San Jose del Cabo.",
-    gradient: "from-navy/50 via-ocean/30 to-gold/25",
+    image: "/images/neighborhood-corridor.jpg",
   },
 ];
 
@@ -65,10 +67,14 @@ export default function Neighborhoods() {
               key={neighborhood.name}
               className="group relative rounded-sm overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500"
             >
-              {/* Image placeholder */}
+              {/* Neighborhood photo */}
               <div className="relative aspect-[16/10] overflow-hidden">
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${neighborhood.gradient}`}
+                <Image
+                  src={neighborhood.image}
+                  alt={neighborhood.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-navy/30 group-hover:bg-navy/10 transition-colors duration-500" />
               </div>
